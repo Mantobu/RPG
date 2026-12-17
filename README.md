@@ -5,10 +5,13 @@ A Minecraft-style pixel RPG set in the five floors of Tomujin Alternative School
 **▶ Play here:** https://USERNAME.github.io/REPO-NAME/ *(replace this once GitHub Pages is on)*
 
 ## About the game
-- Build your own character and choose Middle or High school.
+- Build your own character (boy or girl) and choose Middle or High school.
 - Take 10 graded classes: Z1–Z3 on 2F, Y1/Y3/Y6 on 3F, X1/X2/X4 on 4F and U1 in B1.
-- Help the security guards and the first graders, and train in the fitness room.
+- Help the security guards and the first graders.
+- Train in the fitness room: every machine is a different mini-game (mash to sprint, alternate dumbbells, hold-and-release pull-ups, bench timing, kettlebell arrows).
 - Buy snacks, school merch (armour) and weapons. Things kept in a locker are safe if you faint.
+- Careful: hit a student and every student in the school fights back. Fainting makes them forget. Knock everyone out and you're expelled.
+- Play online: press P → «Онлайн тоглох». One player makes a room and shares the 4-letter code, and the others join with it. You see each other with name tags.
 - Finish all 10 classes, then talk to the principal. Your grades decide the ending.
 
 ## Controls
@@ -22,7 +25,7 @@ A Minecraft-style pixel RPG set in the five floors of Tomujin Alternative School
 | Space | Skill (uses MP) |
 | 1–9, R, mouse wheel | Change weapon |
 | Z X C V | Use food and drinks |
-| I · Tab · P · M · F | Bag · map · pause · sound · fullscreen |
+| I · Tab · P · M · F | Bag · map · pause (and online menu) · sound · fullscreen |
 
 On phones: the left thumb moves, and the on-screen buttons attack, lock on, dash and talk.
 
@@ -33,7 +36,7 @@ Found a bug or have an idea? Open an **Issue** in this repository and write:
 3. what you expected,
 4. your device and browser (a screenshot helps).
 
-Your save is stored in your own browser only.
+Your save is stored in your own browser only. Online play needs an internet connection; some school networks block it.
 
 ## Made with
-One HTML file: HTML5 Canvas and plain JavaScript, no libraries. Pixel font: GNU Unifont.
+One HTML file: HTML5 Canvas and plain JavaScript. Online play loads PeerJS (WebRTC) only when you go online. Pixel font: GNU Unifont.
