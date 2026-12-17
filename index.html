@@ -60,7 +60,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 12px 30px}
     <ul class="floors">
       <li><b>4</b><span><em>X2 Биологи</em> (Дэлгэрмаа), <em>X1 Хими</em> (Лхагваа), <em>X4 МХТ</em> (Соронзонболд), X3 анги, Кафе (бууз, хуушуур, сүүтэй цай)</span></li>
       <li><b>3</b><span><em>Y1 Англи хэл</em> (Чинчулуун), <em>Y3 Физик</em> (Оюу-Эрдэнэ), <em>Y6 Монгол хэл</em>, Y2 Y4 Y5 анги, Багш нарын өрөө</span></li>
-      <li><b>2</b><span>Их танхим (тоглоом эндээс эхэлнэ, мини тоглоомууд), <em>Z1 Математик</em> (Санчир), <em>Z2 Нийгэм судлал</em> (Цолмон), <em>Z3 Уран зохиол</em> (Пүрэвжаргал), шүүгээ</span></li>
+      <li><b>2</b><span>Их танхим (тоглоом эндээс эхэлнэ), <em>Z1 Математик</em> (Санчир), <em>Z2 Нийгэм судлал</em> (Цолмон), <em>Z3 Уран зохиол</em> (Пүрэвжаргал), шүүгээ</span></li>
       <li><b>1</b><span>Автомат машин, жижүүрүүд Сүүри, Балсаа, Мүүги, Номлуун эмчийн өрөө, 1-р анги, Ога-гийн мерч дэлгүүр. Цааших хэсэг тун удахгүй</span></li>
       <li><b>Б1</b><span><em>U1 Биеийн тамир</em> (Жак багш) том заалд, фитнесс өрөө, хувцас солих өрөө, зэвсгийн агуулах</span></li>
     </ul>
@@ -187,7 +187,6 @@ const ISPR={
 const LOOK={
   p1:{skin:'#f0c8a0',hair:'#241a16',hs:'wavyS',top:'#1e2d5a',dk:'#152046',style:'zip',shirt:'#f8f9fa',pants:'#8a9099',seam:1,shoes:'#18181b',crocs:1},
   // Erkhem, the rival student: black hair, black shirt, grey sweatpants, white sneakers
-  erkhem:{skin:'#f0c8a0',hair:'#111014',hs:'swept',top:'#1c1c20',dk:'#121216',style:'plain',short:1,pants:'#8e9098',cuff:1,shoes:'#f8f9fa',brow:1},
   principal:{skin:'#f0c8a0',hair:'#1a1222',hs:'short',top:'#262a3f',dk:'#1a1d2e',style:'suit',shirt:'#f8f9fa',tie:'#e599b5',pants:'#262a3f',glasses:'#cfd6de'},
   t_lit:{skin:'#f0c8a0',hair:'#1a1214',hs:'wavy',top:'#2a3566',dk:'#1e274d',style:'blazer',shirt:'#16161c',pants:'#1f2433',glasses:'#c4bedb',tint:'#a99be0'},
   t_bio:{skin:'#efc5a0',hair:'#16111a',hs:'bun',top:'#1f1f27',dk:'#15151b',style:'robe2',shirt:'#f8f9fa',pants:'#1f1f27'},
@@ -329,7 +328,7 @@ function spr(key,pose,face,white){const id=key+'|'+pose+'|'+face+'|'+(white?1:0)
   if(face<0){const m=canv(14,22),mg=m.getContext('2d');mg.translate(14,0);mg.scale(-1,1);mg.drawImage(fin,0,0);c=m}else c=fin;
   SPRC.set(id,c);return c}
 function drawSpr(key,x,y,pose,face,white,scale,alpha){scale=scale||1;const c=spr(key,pose||0,face<0?-1:1,!!white);if(alpha!==undefined&&alpha<1)cx.globalAlpha=Math.max(0,alpha);cx.drawImage(c,Math.round(x-7*scale),Math.round(y-14*scale),14*scale,22*scale);cx.globalAlpha=1}
-const PCOL={spider:'#3d3d42',target:'#e03131',ball:'#f76707',shuttle:'#ffffff',rival:'#e03131',runner:'#f2cd30',goalie:'#2f9e44',machine:'#d8f5a2',virus:'#94d82d',bug:'#e64980',typo:'#9775fa',erkhem:'#a855f7'};
+const PCOL={spider:'#3d3d42',target:'#e03131',ball:'#f76707',shuttle:'#ffffff',rival:'#e03131',runner:'#f2cd30',goalie:'#2f9e44',machine:'#d8f5a2',virus:'#94d82d',bug:'#e64980',typo:'#9775fa'};
 /* ---------- MINECRAFT-STYLE BLOCK TEXTURES (16x16, generated) ---------- */
 const hx3=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 const mul=(c,f)=>[c[0]*f,c[1]*f,c[2]*f];
@@ -383,7 +382,7 @@ const ENEMIES={
   goalie:{hp:40,r:7,spd:30,ai:'knight',rate:2.8},machine:{hp:34,r:7,spd:0,ai:'turret'},
   virus:{hp:6,r:5,spd:26,ai:'chaser',noDrop:1},bug:{hp:4,r:4,spd:34,ai:'chaser',noDrop:1},typo:{hp:5,r:5,spd:46,ai:'bat',noDrop:1}
 };
-const STUDENT_LINES=['Энэ жил манай хаус түрүүлнэ! 8 хаус бүх хичээл дээр өрсөлддөг.','Их танхимд манай 8 хаусын туг өлгөөтэй байгаа. Аль нь хамгийн гоё вэ?','Шинэ жил ойртлоо! 2 давхрын гацуурыг харсан уу?','Их танхимын шатан дээр суугаад ном уншихад үнэхээр тухтай.','Манай TOM/INC баг НҮБ-ын Тогтвортой хөгжлийн зорилтын төсөл дээр ажиллаж байна.','Шалгалтанд биш, амьдралд бэлдэх. Энэ бол Томүжингийн арга!','Би их сургуулийн бэлтгэлийн хөтөлбөрт байгаа. Бичих эссэ гэж жигтэйхэн...','Томүжингийн сурагчдын тавны нэг нь орон нутгаас ирдэг. Би ч гэсэн!','Өглөөний мэнд, Мантобу!','4 давхрын кафены бууз амь нэмдэг. Биеийн тамирын өмнө аваарай!','Эрхэм биеийн тамирт нэг ч удаа ялагдаж байгаагүй. Нэг ч удаа!','Аль хичээл аль давхарт байгааг TAB дарж харна.','Давсан хичээл бүр биеийн тамирт хэрэгтэй шинэ зэвсэг өгдөг.','Надад физикийн гэрийн даалгавар үлдсэн байна...','Хоёртын тоо амархан: 1, 2, 4, 8, 16, 32!'];
+const STUDENT_LINES=['Энэ жил манай хаус түрүүлнэ! 8 хаус бүх хичээл дээр өрсөлддөг.','Их танхимд манай 8 хаусын туг өлгөөтэй байгаа. Аль нь хамгийн гоё вэ?','Шинэ жил ойртлоо! 2 давхрын гацуурыг харсан уу?','Их танхимын шатан дээр суугаад ном уншихад үнэхээр тухтай.','Манай TOM/INC баг НҮБ-ын Тогтвортой хөгжлийн зорилтын төсөл дээр ажиллаж байна.','Шалгалтанд биш, амьдралд бэлдэх. Энэ бол Томүжингийн арга!','Би их сургуулийн бэлтгэлийн хөтөлбөрт байгаа. Бичих эссэ гэж жигтэйхэн...','Томүжингийн сурагчдын тавны нэг нь орон нутгаас ирдэг. Би ч гэсэн!','Өглөөний мэнд, Мантобу!','4 давхрын кафены бууз амь нэмдэг. Биеийн тамирын өмнө аваарай!','Аль хичээл аль давхарт байгааг TAB дарж харна.','Давсан хичээл бүр биеийн тамирт хэрэгтэй шинэ зэвсэг өгдөг.','Надад физикийн гэрийн даалгавар үлдсэн байна...','Хоёртын тоо амархан: 1, 2, 4, 8, 16, 32!'];
 /* ---------- SCHOOL DATA (Mongolian) ---------- */
 const FLN=['Б1','1','2','3','4'],FL=i=>FLN[i]+' давхар';
 const FDESC=['Том заал · Фитнесс · Хувцас солих · Зэвсэг','Жижүүр · Эмч · 1-р анги · Ога-гийн мерч','Их танхим · Z1 Z2 Z3 · Шүүгээ','Y1–Y6 · Багш нарын өрөө','X1–X4 · Кафе'];
@@ -442,7 +441,7 @@ const WEAPONS={
   protractor:{name:'Транспортир',type:'shot',dmg:6,spd:230,rate:.7,st:7,col:'#74c0fc',r:3,boomer:1,pierce:1,d:'Буцаж ирнэ'},
   band:{name:'Резин тууз',type:'charge',dmg:4,max:24,spd:320,rate:.2,st:6,stMax:18,col:'#e03131',r:2.5,d:'Барьж цэнэглээд тавина'}};
 const WORDER=['fist','ruler','bottle','chair','umbrella','paper','chalk','stapler','ball','protractor','band'];
-const WSHOP=[['paper',25],['stapler',60],['ball',50],['protractor',75],['umbrella',90]];
+const WSHOP=[['paper',25],['chalk',40],['stapler',60],['ball',50],['protractor',75],['umbrella',90]];
 /* ---------- things to eat and drink (go into the bag, use with Z X C V) ---------- */
 const ITEMS={
   water:{name:'Ус',d:'+40 тамир',st:40,price:5},juice:{name:'Жүүс',d:'+1 амь',hp:1,price:8},choco:{name:'Шоколад',d:'+2 амь',hp:2,price:12},
@@ -589,13 +588,13 @@ function sfx(n){if(!AC||muted)return;const t=performance.now();if(lastS[n]&&t-la
     case 'lose':[392,330,262,196].forEach((f,i)=>tone(f,.3,'triangle',.08,0,i*.2));break;
   }}
 let mStep=0;const MUS=[[174,208,233,262,311],[262,294,330,392,440],[220,262,294,330,392],[196,233,262,294,349],[294,330,370,440,494]];
-setInterval(()=>{if(!AC||muted||state!=='play'||!F)return;const sc=MUS[F.i],fight=!!(chal&&chal.k==='pe')||!!mini,s=mStep++,busy=!!(chal||(curRoom&&curRoom.locked));
+setInterval(()=>{if(!AC||muted||state!=='play'||!F)return;const sc=MUS[F.i],fight=!!(chal&&chal.k==='pe'),s=mStep++,busy=!!(chal||(curRoom&&curRoom.locked));
   if(s%4===0)tone(sc[[0,0,3,2][(s>>4)%4]]/2,.3,'triangle',busy?.07:.05);
   if(fight&&s%2===1)tone(sc[0],.06,'square',.02);
   if(s%2===0&&(s*5)%7<4)tone(sc[(s*3+(s>>3))%5]*(fight?2:1),.12,busy?'square':'triangle',.016);
 },140);
 /* ---------- GAME STATE ---------- */
-let state='title',floors=[],F=null,P=null,curRoom=null,chal=null,mini=null,ui=null,creator=null,ending=null;
+let state='title',floors=[],F=null,P=null,curRoom=null,chal=null,ui=null,creator=null,ending=null;
 let enemies=[],bullets=[],pickups=[],parts=[],texts=[],effects=[],uiBtns=[],timers=[];
 let introDone=false,showMap=false,trans=null,demo=false;
 let talkQ=[],talkI=0,talkT=0,talkDone=null,stageCam=false,wName=0;
@@ -615,7 +614,7 @@ function advTalk(){const L=talkQ[talkI];if(!L)return;if(talkT*55<L.text.length){
   talkI++;talkT=0;sfx('click');if(talkI>=talkQ.length){talkQ=[];const d=talkDone;talkDone=null;if(d)d()}}
 // ask: a question with 2-4 answers, picked by click, 1-4 keys, or arrows + E
 function ask(who,por,col,text,opts){ui={type:'ask',who,por,col,text:NM(text),opts,sel:0};mouse.down=false;tFire.clear()}
-const PR=s=>({who:'Захирал Өрнөхбаяр',por:'photo',col:C.purple,text:s}),ER=s=>({who:'Эрхэм',por:'erkhem',col:'#9c36b5',text:s}),MA=s=>({who:'{N}',por:'p1',col:'#1c7ed6',text:s}),CO=s=>({who:'Жак багш',por:'ph_pe',col:'#e8590c',text:s}),NU=s=>({who:'Номлуун · эмч',por:'ph_nurse',col:'#e03131',text:s});
+const PR=s=>({who:'Захирал Өрнөхбаяр',por:'photo',col:C.purple,text:s}),MA=s=>({who:'{N}',por:'p1',col:'#1c7ed6',text:s}),CO=s=>({who:'Жак багш',por:'ph_pe',col:'#e8590c',text:s}),NU=s=>({who:'Номлуун · эмч',por:'ph_nurse',col:'#e03131',text:s});
 const SAYN=(n,s,col)=>({who:n.name,por:n.photo||n.spr,col:col||C.purple,text:s});
 /* ---------- SCHOOL MAP: each floor = corridor + rooms above/below + big rooms entered from the side ---------- */
 const T=(x,y)=>(x<0||y<0||x>=MW||y>=MH)?0:F.map[y*MW+x];
@@ -639,7 +638,7 @@ function buildFloor(fi){
   // walls across the corridor, each with a door in the middle (1st floor)
   for(const px of PARTS[fi]){for(const y of [16,19]){map[y*MW+px]=2;rmap[y*MW+px]=-1}}
   decorate(Fl);
-  const L={court:0,rug:0,logo:0,mat:0,steps:0,seatrow:0,simon:0,dstairs:0,shelfwall:1,hbanners:1,pennants:1,pboard:1,bands:1,pscreen:1,board:1,banner:1,flag:1,gdoor:1,arch:4,soon:3,sign:3,pdoor:3};
+  const L={court:0,rug:0,logo:0,mat:0,steps:0,seatrow:0,dstairs:0,shelfwall:1,hbanners:1,pennants:1,pboard:1,bands:1,pscreen:1,board:1,banner:1,flag:1,gdoor:1,arch:4,soon:3,sign:3,pdoor:3};
   Fl.props.sort((a,b)=>(L[a.kind]??2)-(L[b.kind]??2)||a.y-b.y);
   return Fl;
 }
@@ -678,16 +677,9 @@ function decorate(Fl){
         Pp('tv',c+2,Y0+6,3,1,true,{tall:1});
         Np('principal',Cc,Y0+6.4,[],'Захирал Өрнөхбаяр',{principal:1,photo:'photo'});
         for(const yy of [Y0+2,Y0+5,Y0+8,Y0+11]){Pp('wtable',X0,yy,2,1,true,{flip:1});Pp('wtable',X1-1,yy,2,1,true,{flip:1})}
-        const seatX=X0+9,erkX=X1-8;
-        for(let rr=0;rr<3;rr++)for(let x=sx0+1;x<=sx1-1;x++){const yy=Y0+1+rr;if(rr===2&&(x===seatX||x===erkX))continue;if(Math.random()<.55)Np(stu(),x+.5,yy+.6,STUDENT_LINES,'Сурагч',{sit:1})}
+        const seatX=X0+9;
+        for(let rr=0;rr<3;rr++)for(let x=sx0+1;x<=sx1-1;x++){const yy=Y0+1+rr;if(rr===2&&x===seatX)continue;if(Math.random()<.55)Np(stu(),x+.5,yy+.6,STUDENT_LINES,'Сурагч',{sit:1})}
         Fl.seat={x:(seatX+.5)*TS,y:(Y0+3.6)*TS};
-        Np('erkhem',erkX+.5,Y0+3.6,['Буудлагын тэмцээнд уулзъя!'],'Эрхэм',{erkSeat:1,sit:1});
-        // the mini-games in the lower half (they open after the principal's speech)
-        Pp('range',X0+1,22,12,10);Pp('banner',X0+3,20,8,1,false,{txt:'БУУДЛАГА'});
-        Np('erkhem',X0+7,21.2,[],'Эрхэм',{mini:'duel',hidden:1});
-        for(const [px,py,i] of [[17,24,0],[20,24,1],[17,27,2],[20,27,3]])Pp('simon',px,py,2,2,false,{pad:i});
-        Np('st6',19.5,22.6,[],'Санах ойн аварга',{mini:'simon',hidden:1});
-        Pp('table',25,28,2,1,true);Np('st9',26,27.3,[],'Хайч-чулуу-даавууны аварга',{mini:'rps',hidden:1});
         pick_('w_chair',X0+2,Y0+13,{w:'chair'});pick_('q_balloon',X1-2,Y0+12,{q:'balloon'});Pp('balloons',X1-3,Y0+12,2,1);
         Pp('armchair',X1-3,Y1-1,1,1,true);Pp('pouf',X1-5,Y1,1,1,false,{col:C.gold});Pp('pouf',X1-6,Y1,1,1,false,{col:'#1f7a8c'});Pp('plant',X0,Y1);Pp('plant',X1,Y1);
         break}
@@ -773,28 +765,24 @@ function setPlayerLook(){LOOK.p1=buildLook(P.look,P.showArmor?P.armor.on:null);c
 
 /* ---------- STARTING THE GAME ---------- */
 function newGame(isDemo){audioInit();stageCam=false;floors=[0,1,2,3,4].map(buildFloor);if(!P||isDemo)P=newPlayer();demo=!!isDemo;introDone=false;
-  stats={kills:0,time:0};now=0;showMap=false;chal=null;mini=null;ui=null;ending=null;timers=[];talkQ=[];trans=null;toast=null;banner=null;hint=0;setPlayerLook();recalc();
+  stats={kills:0,time:0};now=0;showMap=false;chal=null;ui=null;ending=null;timers=[];talkQ=[];trans=null;toast=null;banner=null;hint=0;setPlayerLook();recalc();
   for(let i=0;i<6;i++){LOOK['kid'+i].happy=P.kids[i]===2?1:0;clearSpr('kid'+i)}}
 function setFloor(fi){if(F&&F!==floors[fi])F.cache=null;F=floors[fi];enemies=[];bullets=[];pickups=[];effects=[];parts=[];texts=[];curRoom=null;P.lock=null;P.fix=null}
 function snapCam(){const t=camTarget();cam.x=t.x-W/2;cam.y=t.y-H/2}
-function openMinis(){const f=floors[2];for(const n of f.npcs)if(n.mini)n.hidden=0;f.npcs=f.npcs.filter(n=>!n.erkSeat)}
 function startGame(){newGame(false);stageCam=true;setFloor(2);P.x=F.seat.x;P.y=F.seat.y;snapCam();state='play';banner={t:3.4,a:'ДАВАА ГАРАГ · 8:00',b:'Их танхим · 2 давхар'};later(1.3,introTalk)}
 function continueGame(){const s=loadSave();if(!s){openCreator('new');return}P=newPlayer();for(const k of SAVEK)if(s[k]!==undefined)P[k]=s[k];
-  newGame(false);stats.time=s.time||0;introDone=true;openMinis();setFloor(2);P.x=36*TS;P.y=17.5*TS;recalc();P.hp=P.maxHp;P.st=P.maxSt;snapCam();state='play';banner={t:2.6,a:'ЭРГЭН ТАВТАЙ МОРИЛ',b:P.name+' · '+FL(2)}}
-function startDemo(k){P=newPlayer();newGame(true);introDone=true;openMinis();const s=SUBJ.find(o=>o.k===k);setFloor(s.fl);
+  newGame(false);stats.time=s.time||0;introDone=true;setFloor(2);P.x=36*TS;P.y=17.5*TS;recalc();P.hp=P.maxHp;P.st=P.maxSt;snapCam();state='play';banner={t:2.6,a:'ЭРГЭН ТАВТАЙ МОРИЛ',b:P.name+' · '+FL(2)}}
+function startDemo(k){P=newPlayer();newGame(true);introDone=true;const s=SUBJ.find(o=>o.k===k);setFloor(s.fl);
   const r=F.rooms.find(o=>o.k===k),d=r.doors[0];if(d.side){P.x=(d.x-1.5)*TS;P.y=17.5*TS;P.aim=0}else{P.x=(d.x+.5)*TS;P.y=(r.top?17.2:18.8)*TS;P.aim=r.top?-Math.PI/2:Math.PI/2}
   P.weapons=WORDER.slice();P.money=200;snapCam();state='play';banner={t:2.4,a:'ҮЗҮҮЛЭН: '+s.name.toUpperCase(),b:FL(s.fl)+' · '+s.code+' · багштай ярьж эхлүүлнэ'}}
 function introTalk(){const hs=HS();talk([
   PR('Сайн байцгаана уу! Томүжингийн сурагчид аа, өглөөний мэнд.'),
-  PR('Манай уриаг санаарай: Шалгалтанд биш, амьдралд бэлдэх!'),
+  PR('Томүжин бол хүүхдүүдийг амьдралд бэлдэж, алдах боломжийг нь олгодог, өөрийн өвөрмөц амьдралыг бүтээхэд нь тусалдаг Алтернатив Сургууль билээ.'),
   PR(hs?'Ахлах ангийнхан аа, энэ бол та нарын төгсөх жил. Бүх хичээлээ давж, надад ирж төгсөөрэй.':'Дунд ангийнхан аа, бүх хичээлээ давж, жилийн эцсийн үдэшлэгт бэлдээрэй!'),
   PR('{N}, чи 10 хичээлээ бүгдийг нь давах ёстой. Анги бүрийн багштай ярьж даалгавраа ав. Дүнгээ ахиулахыг хүсвэл дахин оролдож болно.'),
   PR('Б1 давхарт Жак багшийн биеийн тамир. 2 давхарт Z ангиуд, 3 давхарт Y ангиуд, 4 давхарт X ангиуд ба кафе. 1 давхарт эмч, жижүүрүүд, Ога-гийн мерч дэлгүүр бий.'),
-  PR('Одоо Их танхимд хэдэн мини тоглоом эхэлнэ. Амжилт хүсье!'),
-  ER('Хэ хэ, {N}. Буудлагын тэмцээнд намайг хэн ч ялж байгаагүй. Танхимын доод хэсэгт ирээд үз!'),
-  MA('Үзэж л байя, Эрхэм!')],()=>{
-    for(const n of F.npcs)if(n.erkSeat)burst(n.x,n.y-4,'#be4bdb',14,70,.5);openMinis();for(const n of F.npcs)if(n.mini)burst(n.x,n.y-6,C.gold,14,70,.5);
-    introDone=true;stageCam=false;sfx('bell');toast={t:3,s:'ИХ ТАНХИМД МИНИ ТОГЛООМУУД НЭЭГДЛЭЭ!'};hint=12;save()})}
+  PR('Ангидаа очиж хичээлээ эхлүүлээрэй. Амжилт хүсье!')],()=>{
+    introDone=true;stageCam=false;sfx('bell');toast={t:3,s:'ХИЧЭЭЛЭЭ ЭХЛҮҮЛЭЭРЭЙ! TAB: ГАЗРЫН ЗУРАГ'};hint=12;save()})}
 function openCreator(mode){creator={mode,row:0,look:Object.assign({},P?P.look:newPlayer().look),level:P?P.level:'mid',name:P?P.name:'Мантобу',showArmor:P?P.showArmor:true};
   if(mode==='new'){P=newPlayer();creator.look=Object.assign({},P.look);creator.name=P.name}
   state='creator';LOOK.cre=buildLook(creator.look,null);clearSpr('cre');nameEl.value=creator.name}
@@ -812,7 +800,7 @@ function hurtPlayer(n,answer){
   return true}
 function respawn(){
   for(const f of floors)for(const r of f.rooms)if(r.locked)r.locked=false;
-  chal=null;mini=null;ui=null;timers=[];talkQ=[];
+  chal=null;ui=null;timers=[];talkQ=[];
   // some things in the bag break; things in the locker are safe
   const lost=[];for(const id of IORDER){const n=P.items[id]||0;if(n>0){const l=Math.ceil(n/2);P.items[id]=n-l;lost.push(ITEMS[id].name+' ×'+l)}}
   P.weapons=P.weapons.filter((w,i)=>{if(w==='fist'||Math.random()>=.3)return true;lost.push(WEAPONS[w].name);return false});P.wi=Math.min(P.wi,P.weapons.length-1);
@@ -825,14 +813,14 @@ function respawn(){
 /* ---------- FIGHTING: stamina for every attack and dash, Q locks on ---------- */
 const wpn=()=>WEAPONS[P.weapons[P.wi]]||WEAPONS.fist;
 function useSt(n){if(P.skill>0)return true;if(P.st<n){if(now-P.noSt>.8){say(P.x,P.y-18,'ЯДАРЛАА!','#ffd43b');P.noSt=now;sfx('click')}return false}P.st-=n;P.lastSt=now;return true}
-function lockTargets(){const L=enemies.filter(e=>!e.dead);if(chal&&chal.phase==='run'&&CH[chal.k].aim)L.push(...CH[chal.k].aim(chal));if(mini&&mini.k==='duel')L.push(...mini.tg.filter(t=>!t.dead));return L}
+function lockTargets(){const L=enemies.filter(e=>!e.dead);if(chal&&chal.phase==='run'&&CH[chal.k].aim)L.push(...CH[chal.k].aim(chal));return L}
 function nearestLock(rng){let best=null,bd=rng;for(const o of lockTargets()){const d=Math.hypot(o.x-P.x,o.y-P.y);if(d<bd){bd=d;best=o}}return best}
 function toggleLock(){if(P.lock){P.lock=null;sfx('click');return}const t=nearestLock(230);if(t){P.lock=t;sfx('pick')}else say(P.x,P.y-18,'ОНИЛОХ БАЙ АЛГА','#ced4da')}
 function meleeHit(w,dm,a){P.slash={t:.14,a,big:!!w.heavy};sfx(w.heavy?'heavy':'swing');if(w.heavy)shake=Math.max(shake,3);
   for(const e of enemies){if(e.dead)continue;const d=dist(P,e);if(d<w.range+e.r){const da=Math.abs(((ang(P,e)-a+Math.PI*3)%TAU)-Math.PI);if(da<w.arc/2||d<e.r+6)damageEnemy(e,w.dmg*dm,(e.x-P.x)*(w.kb||1),(e.y-P.y)*(w.kb||1))}}
   for(const b of bullets){if(b.from!=='e'||b.kill)continue;const d=dist(P,b);if(d<w.range+6){const da=Math.abs(((ang(P,b)-a+Math.PI*3)%TAU)-Math.PI);if(da<w.arc/2){b.kill=true;burst(b.x,b.y,'#a5d8ff',3,50,.25)}}}
   const pt={x:P.x+Math.cos(a)*16,y:P.y+Math.sin(a)*16,r:11};
-  if(chal&&chal.phase==='run'&&CH[chal.k].hit)CH[chal.k].hit(chal,pt);if(mini&&mini.k==='duel')duelHit(pt)}
+  if(chal&&chal.phase==='run'&&CH[chal.k].hit)CH[chal.k].hit(chal,pt)}
 function shotOut(w,dm,a,extra){const hx=P.x+P.face*3,hy=P.y+1;
   bullets.push(Object.assign({x:hx+Math.cos(a)*12,y:hy+Math.sin(a)*12,vx:Math.cos(a)*w.spd,vy:Math.sin(a)*w.spd,r:w.r||2,dmg:w.dmg*dm,from:'p',life:w.boomer?1.6:1.4,col:w.col,pierce:w.pierce,bounce:w.bounce||0,boomer:w.boomer?1:0,bt:0,arrow:!w.ball&&!w.bounce},extra||{}));
   P.muzzle=.05;sfx(w.bounce?'heavy':'shoot')}
@@ -872,7 +860,6 @@ function npcTalk(n){n.face=P.x<n.x?-1:1;const T_=s=>talk([SAYN(n,s)]);
   if(n.nurse){if(P.hp<P.maxHp){P.hp=P.maxHp;P.shield=P.maxShield;sfx('energy');return T_('Энд суугаарай... За, бүрэн эдгэрлээ! Болгоомжтой байгаарай, {N}.')}return T_(pick(['Ус сайн уугаад, шөнө хангалттай унтаарай, {N}.','Ухаан алдвал энд сэрнэ. Цүнхэндээ үнэтэй юм бүү их авч яв!','Толгой өвдвөл, бэртвэл шууд над дээр ирээрэй.']))}
   if(n.oga)return ask(n.name,'oga',C.purple,'Сайн уу! Томүжингийн мерч хуяг шиг хамгаална. Юу авах вэ?',[{l:'Дэлгүүр үзэх',fn:()=>openShop('oga')},{l:'Дараа',fn:()=>{}}]);
   if(n.cook)return ask(n.name,'cook',C.orange,'Бууз, хуушуур, сүүтэй цай! Цүнхэндээ хийгээд дуртай үедээ идээрэй.',[{l:'Хоол авах',fn:()=>openShop('cafe')},{l:'Дараа',fn:()=>{}}]);
-  if(n.mini)return miniTalk(n);
   T_(pick(n.lines))}
 function principalTalk(n){
   if(allDone()){const hs=HS();return ask(n.name,'photo',C.purple,hs?'{N}! Чи бүх хичээлээ давжээ. Төгсөх үү? Дүнгээ ахиулахыг хүсвэл хичээлээ дахин өгч болно.':'{N}! Чи бүх хичээлээ давжээ. Жилийн эцсийн үдэшлэгт оролцох уу?',
@@ -942,7 +929,7 @@ function kidTalk(n){const i=n.kid,K=KIDS[i],T_=s=>talk([SAYN(n,s,C.orange)]);
   if(P.kidsQ===0)return T_('...Багш маань туслах хүн хайж байгаа.');
   if(P.kids[i]===2)return T_(K.thanks);
   if(P.kids[i]===0){P.kids[i]=1;if(K.need==='spider')spawnSpider();save();return T_(K.ask)}
-  if(K.need==='rps')return ask(n.name,n.spr,C.orange,'Тоглох уу?',[{l:'Тоглоё',fn:()=>openRps('kid',i)},{l:'Дараа',fn:()=>{}}]);
+  if(K.need==='rps')return ask(n.name,n.spr,C.orange,'Тоглох уу?',[{l:'Тоглоё',fn:()=>openRps(i)},{l:'Дараа',fn:()=>{}}]);
   if(K.need==='spider')return T_(enemies.some(e=>e.type==='spider'&&!e.dead)?'Тэр аалз байна! Устгаарай!':(kidHappy(i),K.thanks));
   if(K.need==='choco'){if(P.items.choco>0){P.items.choco--;kidHappy(i);return T_(K.thanks)}return T_(K.ask)}
   if(P.qitems[K.need]){delete P.qitems[K.need];kidHappy(i);return T_(K.thanks)}
@@ -1034,7 +1021,6 @@ function updBullets(dt){
           if((e.x-b.x)**2+(e.y-2-b.y)**2<rr*rr){damageEnemy(e,b.dmg,b.vx,b.vy);burst(b.x,b.y,b.col,2,40,.2);
             if(b.pierce||b.boomer)(b.hits||(b.hits=new Set())).add(e);else if(b.bounce>0){b.bounce--;b.vx=-b.vx;b.vy=-b.vy}else{dead=true;break}}}
         if(!dead&&ch&&ch.hit&&ch.hit(chal,b))dead=true;
-        if(!dead&&mini&&mini.k==='duel'&&duelHit(b))dead=true;
       }else{
         if(blocker&&!P.slash&&(P.x-b.x)**2+(P.y-b.y)**2<15*15){const da=Math.abs(((Math.atan2(b.y-P.y,b.x-P.x)-P.aim+Math.PI*3)%TAU)-Math.PI);if(da<1.1){dead=true;burst(b.x,b.y,'#74c0fc',4,50,.25);sfx('clink');break}}
         if((P.x-b.x)**2+(P.y-b.y)**2<(b.r+3)**2&&hurtPlayer(1))dead=true}
@@ -1103,7 +1089,6 @@ function updNpcs(dt){for(const n of F.npcs){n.t+=dt;if(n.hidden)continue;
 function camTarget(){let tx_=P.x,ty=P.y;
   const box=R=>{const x=R.w<=W?R.cx:clamp(P.x,R.x0+W/2-16,R.x1-W/2+16),y=R.h<=H-40?R.cy-4:clamp(P.y,R.y0+H/2-30,R.y1-H/2+16);return{x,y}};
   if(chal)return box(chal.R);
-  if(mini&&mini.R)return box(mini.R);
   if(stageCam&&F.i===2){const a=F.rooms.find(o=>o.k==='assembly');return{x:a.cx,y:a.y0*TS+H/2-14}}
   if(!touchMode&&mouse.used&&state==='play'&&!P.lock){tx_+=(mouse.x-W/2)*.12;ty+=(mouse.y-H/2)*.12}
   return{x:tx_,y:ty}}
@@ -1123,7 +1108,7 @@ function update(dt){
   if(toast){toast.t-=dt;if(toast.t<=0)toast=null}
   if(hint>0)hint-=dt;
   updPlayer(dt);if(state!=='play')return;
-  if(chal)updChal(dt);if(mini)updMini(dt);
+  if(chal)updChal(dt);
   updEnemies(dt);updBullets(dt);enemies=enemies.filter(e=>!e.dead);if(state!=='play')return;
   updRooms();updStairs();updPickups(dt);updEffects(dt);updParts(dt);updNpcs(dt);updCam(dt)}
 /* =========================================================
@@ -1312,55 +1297,14 @@ function finishClass(){const c=chal;if(!c||c.phase==='done')return;c.phase='done
   const msg=(g==='A+'||g==='A'?'Маш сайн, {N}! ':g==='B'?'Сайн байна, {N}. ':'Дуусгалаа, {N}. ')+'Хугацаа '+mm+':'+ss+', алдаа '+c.miss+', цохиулсан '+c.hits+'. Дүн: '+g+(old&&!better?' (өмнөх '+old+' хэвээр).':'.')+(g!=='A+'?' Дахин оролдвол дүнгээ ахиулж болно.':'');
   later(.7,()=>talk([{who:Tt.name,por:Tt.photo||Tt.spr,col:darker(SCOL[k],.72),text:msg}],()=>{chal=null;save();
     if(allDone())toast={t:3.4,s:'БҮХ ХИЧЭЭЛ ДУУСЛАА! ЗАХИРАЛТАЙ УУЛЗ (2 ДАВХАР)'}}))}
-/* ---------- ASSEMBLY MINI-GAMES (open after the principal's speech) ---------- */
-const ERK_SCORE=()=>HS()?15:12;
-function miniTalk(n){const k=n.mini,best=P.minis[k];
-  if(mini)return;
-  if(k==='duel')return ask('Эрхэм','erkhem','#9c36b5',best&&best.won?'Дахиад уу, {N}? Миний оноо '+ERK_SCORE()+'. Чиний шилдэг: '+best.best+'.':'Буудлагын тэмцээн! 30 секундэд аль болох олон бай онь. Миний оноо '+ERK_SCORE()+'. Намайг ялбал шагнал авна.',[{l:'Тэмцэх',fn:startDuel},{l:'Дараа',fn:()=>{}}]);
-  if(k==='simon')return ask(n.name,n.spr,C.teal,'Санах ойн тоглоом! Гэрэл асах дарааллыг санаад, яг тэр дарааллаар дэвсгэр дээр гишгээрэй. '+(HS()?9:7)+' алхам хүрвэл ялна.'+(best?' Шилдэг: '+best.best:''),[{l:'Тоглох',fn:startSimon},{l:'Дараа',fn:()=>{}}]);
-  if(k==='rps')return ask(n.name,n.spr,C.orange,'Хайч-чулуу-даавуу! 3 тоглолтоос 2-т нь ялбал 25₮.',[{l:'Тоглох',fn:()=>openRps('host')},{l:'Дараа',fn:()=>{}}])}
-function miniReward(k,won,score){const b=P.minis[k]||{best:0,won:false},first=won&&!b.won;b.best=Math.max(b.best,score);if(won)b.won=true;P.minis[k]=b;let m_=0;
-  if(won){m_=first?40:10;P.money+=m_}save();return{first,m_}}
-// 1) Erkhem's target duel
-function startDuel(){const R={x0:2*TS,y0:22*TS,x1:13*TS,y1:31*TS};R.w=R.x1-R.x0;R.h=R.y1-R.y0;R.cx=(R.x0+R.x1)/2;R.cy=(R.y0+R.y1)/2;
-  mini={k:'duel',R,t:-2,dur:30,score:0,tg:[],st:0};P.x=R.cx;P.y=R.y1-6;P.aim=-Math.PI/2;P.st=P.maxSt;P.lock=null;sfx('bell');toast={t:2,s:'БЭЛДЭЭРЭЙ...'}}
-function duelHit(b){if(!mini||mini.k!=='duel'||mini.t<0)return false;for(const t of mini.tg){if(t.dead)continue;if((t.x-b.x)**2+(t.y-b.y)**2<(7+b.r)**2){t.dead=1;mini.score++;sfx('correct');burst(t.x,t.y,'#ff8787',10,60,.4);say(t.x,t.y-10,'+1',C.gold);if(P.lock===t)P.lock=null;return true}}return false}
-// 2) Simon pads
-function startSimon(){const R={x0:16*TS,y0:22*TS,x1:23*TS,y1:30*TS};R.w=R.x1-R.x0;R.h=R.y1-R.y0;R.cx=(R.x0+R.x1)/2;R.cy=(R.y0+R.y1)/2;
-  mini={k:'simon',R,seq:[ri(0,3)],i:0,show:1,st:-.8,lit:-1,litT:0,on:-1,len:0,goal:HS()?9:7};P.x=R.cx;P.y=R.y1-4;P.st=P.maxSt;sfx('bell')}
-const SIMONC=['#e03131','#1c7ed6','#2f9e44','#f2cd30'];
-function simonPad(i){return F.props.find(o=>o.kind==='simon'&&o.pad===i)}
-function updMini(dt){const m=mini;
-  if(m.k==='duel'){m.t+=dt;if(Math.hypot(P.x-m.R.cx,P.y-m.R.cy)>150){mini=null;P.lock=null;toast={t:2,s:'ТЭМЦЭЭН ЗОГСЛОО'};return}if(m.t<0)return;m.st-=dt;
-    if(m.st<=0&&m.t<m.dur){m.st=HS()?.55:.7;const R=m.R;m.tg.push({x:rand(R.x0+10,R.x1-10),y:rand(R.y0+10,R.y0+R.h*.62),life:HS()?1.25:1.5,t:0,dead:0})}
-    for(const t of m.tg){t.t+=dt;if(t.t>t.life)t.dead=1}m.tg=m.tg.filter(t=>!t.dead);
-    if(m.t>=m.dur){const won=m.score>ERK_SCORE(),r=miniReward('duel',won,m.score);mini=null;P.lock=null;
-      if(won&&r.first)giveWeapon('chalk',true);
-      talk([ER(won?'Юу?! '+m.score+' оноо... Чи намайг ялчихлаа, {N}.'+(r.first?' За, энэ шохойг ав. Хурдан буудна.':''):'Ха! Чи '+m.score+' оноо авлаа. Миний '+ERK_SCORE()+'-ыг давах хэрэгтэй. Дахиад ирээрэй!')]);
-      toast={t:2.6,s:won?'ЭРХЭМИЙГ ЯЛЛАА! +'+r.m_+'₮':'ЭРХЭМ ЯЛЛАА · '+m.score+'/'+ERK_SCORE()}}
-    return}
-  if(m.k==='simon'){
-    if(m.show){const prev=m.st;m.st+=dt;if(m.st<0){m.lit=-1;return}const idx=Math.floor(m.st/.6);if(idx>=m.seq.length){m.show=0;m.i=0;m.on=-1;m.lit=-1;return}m.lit=(m.st%.6)<.4?m.seq[idx]:-1;if(prev<0||Math.floor(prev/.6)!==idx)sfx('flip');return}
-    m.litT-=dt;if(m.litT<=0)m.lit=-1;
-    if(Math.hypot(P.x-m.R.cx,P.y-m.R.cy)>110){mini=null;toast={t:2,s:'САНАХ ОЙН ТОГЛООМ ЗОГСЛОО'};return}
-    let on=-1;for(let i=0;i<4;i++){const o=simonPad(i);if(o&&Math.abs(P.x-o.x)<14&&Math.abs(P.y-o.y)<14)on=i}
-    if(on!==m.on){m.on=on;if(on>=0){m.lit=on;m.litT=.3;
-      if(on===m.seq[m.i]){m.i++;sfx('pick');if(m.i>=m.seq.length){m.len=m.seq.length;if(m.len>=m.goal)return endSimon(true);sfx('correct');m.seq.push(ri(0,3));m.show=1;m.st=-1}}
-      else endSimon(false)}}}}
-function endSimon(won){const m=mini,r=miniReward('simon',won,m.len);mini=null;if(won){P.items.energy=(P.items.energy||0)+1;sfx('win')}else sfx('wrong');
-  toast={t:2.8,s:won?'САНАХ ОЙН АВАРГА! +'+r.m_+'₮ · ЭНЕРГИ УУДАГ':'БУРУУ ДЭВСГЭР · '+m.len+' алхам'}}
-function drawMini(){const m=mini;if(!m)return;
-  if(m.k==='duel'){for(const t of m.tg){const k=Math.min(1,t.t*6),s=Math.max(.2,k*(t.life-t.t<.25?(t.life-t.t)*4:1));drawSpr('target',t.x,t.y+6,0,1,false,s)}}
-  if(m.k==='simon'&&m.show)tx('САНААРАЙ...',m.R.cx,m.R.y0-14,2,C.gold,'center')}
-// 3) rock, paper, scissors (also for one of the 1st graders)
+/* ---------- ROCK, PAPER, SCISSORS (one of the 1st graders' quests) ---------- */
 const RPS=['Чулуу','Хайч','Даавуу'];
-function openRps(who,kid){ui={type:'rps',who,kid,me:0,them:0,last:null,anim:0,done:false}}
-function rpsPick(i){const u=ui;if(!u||u.done||u.anim>0)return;let j=ri(0,2);if(u.who==='kid'&&Math.random()<.35)j=(i+1)%3;// the little kid plays a bit kindly
+function openRps(kid){ui={type:'rps',who:'kid',kid,me:0,them:0,last:null,anim:0,done:false}}
+function rpsPick(i){const u=ui;if(!u||u.done||u.anim>0)return;let j=ri(0,2);if(Math.random()<.35)j=(i+1)%3;// the little kid plays a bit kindly
   const res=i===j?0:(i===0&&j===1)||(i===1&&j===2)||(i===2&&j===0)?1:-1;u.last={i,j,res};u.anim=.6;if(res>0)u.me++;else if(res<0)u.them++;sfx(res>0?'correct':res<0?'wrong':'click');
-  const need=u.who==='kid'?1:2;
+  const need=1;
   if(u.me>=need||u.them>=need){u.done=true;const won=u.me>=need;
-    if(u.who==='kid'){if(won)kidHappy(u.kid)}
-    else{const b=P.minis.rps||{best:0,won:false};b.best=Math.max(b.best,u.me);if(won){b.won=true;P.money+=25}P.minis.rps=b;u.reward=won?25:0}
+    if(won)kidHappy(u.kid);
     save()}}
 /* =========================================================
    DRAWING (everything snaps to the 1-game-pixel grid)
@@ -1570,7 +1514,6 @@ function drawWorld(){
   for(const o of F.props){if(o.x<ox-90||o.x>ox+W+90||o.y<oy-40||o.y>oy+H+40)continue;if(DYN[o.kind]&&!o.tall)drawProp(o);if(TXTP[o.kind])drawPropText(o)}
   drawDoors();drawDoorSigns();drawEffects();
   if(chal&&chal.phase!=='done')CH[chal.k].draw(chal);
-  drawMini();
   drawPickups();
   const tallP=F.props.filter(o=>o.tall&&o.x>ox-60&&o.x<ox+W+60&&o.y>oy-30&&o.y<oy+H+60),zk=e=>e.tall?(e.ty+e.h)*TS-1:e.y+5;
   const ents=enemies.filter(e=>!e.dead).concat(F.npcs.filter(n=>!n.hidden),tallP,state==='faint'?[]:[P]).sort((a,b)=>zk(a)-zk(b));
@@ -1578,7 +1521,7 @@ function drawWorld(){
   drawBullets();drawParts();
   if(P.lock&&!P.lock.dead){const L=P.lock,r=(L.r||8)+4+Math.sin(clock*8),yy=L.y-(L.hp!==undefined&&LOOK[L.spr]?6:0);for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){pRect('#ff4d5e',L.x+sx*r-(sx>0?3:0),yy+sy*r-(sy>0?1:0),4,1);pRect('#ff4d5e',L.x+sx*r-(sx>0?0:0),yy+sy*r-(sy>0?3:0),1,4)}}
   if(P.fix){const f=P.fix.t/1.6,o=P.fix.o;pRect('#1c1c1c',o.x-12,o.y-28,24,5);pRect('#8ce99a',o.x-11,o.y-27,22*f,3);tx('ЗАСАЖ БАЙНА...',o.x,o.y-40,2,'#ffffff','center')}
-  if(state==='play'&&!talking()&&!showMap&&!ui&&!mini&&!P.fix){const key=touchMode?'ЯРИХ':'E',o=nearInter();let s=null,x=0,y=0;
+  if(state==='play'&&!talking()&&!showMap&&!ui&&!P.fix){const key=touchMode?'ЯРИХ':'E',o=nearInter();let s=null,x=0,y=0;
     if(o&&!(chal&&chal.phase==='run')){s='['+key+']  '+propLabel(o);x=o.x;y=o.y-30}
     else if(!(chal&&chal.phase==='run')){const n=nearNpc();if(n){s='['+key+']  Ярих: '+NM(n.name);x=n.x;y=n.y-32}}
     if(s){const tw_=Math.ceil(tw(s,2))+10;pRect(C.purple,x-tw_/2-1,y-2,tw_+2,13);pRect('rgba(26,11,46,.92)',x-tw_/2,y-1,tw_,11);tx(s,x,y-1,2,'#ffffff','center')}}
@@ -1590,7 +1533,7 @@ function drawWorld(){
 function propLabel(o){if(o.vend)return'Автомат машин';if(o.wshop)return'Зэвсэг худалдаж авах';if(o.locker)return'Шүүгээ (хадгалах)';if(o.hanger)return'Хувцас солих';if(o.work){const W_=WORKOUT[o.work];return W_.name+' · '+W_.d}
   if(o.fid)return'Засах ('+{lamp:'гэрэл',proj:'проектор',lockfix:'шүүгээ'}[o.fid]+')';return''}
 /* ---------- NEW FURNITURE for the v12 school plan ---------- */
-const DYN={shop:1,pick:1,simon:1,lockfix:1,proj:1};
+const DYN={shop:1,pick:1,lockfix:1,proj:1};
 function drawProp(o){if(drawPropNew(o))return;drawProp0(o)}
 function drawPropNew(o){const X=o.tx*TS,Y=o.ty*TS,w=o.w*TS,h=o.h*TS,cX=Math.round(o.x),cY=Math.round(o.y);
   switch(o.kind){
@@ -1599,9 +1542,6 @@ function drawPropNew(o){const X=o.tx*TS,Y=o.ty*TS,w=o.w*TS,h=o.h*TS,cX=Math.roun
       if(Math.floor(clock*3+o.tx)%3===0)R_('rgba(242,205,48,.35)',cX-8,Y+b-1,16,14);
       if(g.w){cx.save();cx.translate(cX,Y+7+b);cx.rotate(-.5);cx.drawImage(WSPR[g.w],-8,-4);cx.restore()}else{const im=ISPR[g.i||g.q];if(im)cx.drawImage(im,Math.round(cX-im.width/2),Math.round(Y+7+b-im.height/2))}
       return true}
-    case 'range':{R_('rgba(255,255,255,.06)',X,Y,w,h);for(const [xx,yy,ww,hh] of [[0,0,w,1],[0,h-1,w,1],[0,0,1,h],[w-1,0,1,h]])R_('rgba(255,255,255,.55)',X+xx,Y+yy,ww,hh);
-      R_('#e03131',X+4,Y+h-26,w-8,2);for(let i=0;i<5;i++){R_('#6b4423',X+12+i*((w-24)/4),Y+6,3,10);pCirc(X+13+i*((w-24)/4),Y+5,4,'#f8f9fa');pCirc(X+13+i*((w-24)/4),Y+5,2,'#e03131')}return true}
-    case 'simon':{const lit=mini&&mini.k==='simon'&&mini.lit===o.pad,c=SIMONC[o.pad];R_('#1c1c1c',X+1,Y+1,w-2,h-2);R_(lit?'#ffffff':darker(c,.55),X+2,Y+2,w-4,h-4);R_(lit?c:darker(c,.8),X+4,Y+4,w-8,h-8);if(lit)R_('rgba(255,255,255,.5)',X+5,Y+5,w-10,3);return true}
     case 'balloons':for(const [dx,c] of [[4,'#e03131'],[11,'#1c7ed6'],[18,'#f2cd30'],[25,'#be4bdb']]){R_('#adb5bd',X+dx+2,Y-4,1,14);pCirc(X+dx+2,Y-8,4,c);R_('rgba(255,255,255,.6)',X+dx,Y-11,1,2)}return true;
     case 'proj':{const ok=P&&P.fixed.proj;R_('rgba(15,5,30,.3)',X+1,Y+13,14,2);R_('#343a40',X+1,Y+6,14,8);R_('#495057',X+2,Y+7,12,6);pCirc(X+5,Y+10,2,ok?'#74c0fc':'#1c1c1c');R_(ok?'#8ce99a':'#e03131',X+12,Y+8,1,1);
       if(ok){cx.fillStyle='rgba(255,250,200,.12)';cx.beginPath();cx.moveTo(X+5,Y+8);cx.lineTo(X-14,Y-30);cx.lineTo(X+24,Y-30);cx.fill()}else if(Math.floor(clock*2)%2)tx('✗',X+8,Y-6,2,'#ff6b6b','center');return true}
@@ -1635,7 +1575,7 @@ function objective(){if(!introDone)return'Захирлыг сонсоорой';i
   if(gradesDone()===0)return'Багштай ярьж хичээлээ эхлүүл. Хаалга бүрийн дээр нэр нь бий';return'Үлдсэн хичээлээ дуусга. Дүнгээ ахиулахыг хүсвэл дахин өг'}
 function questLines(){const L=[];for(const id of Object.keys(QUESTS)){const s=P.quests[id];if(s==='active'||s==='ready'){const q=QUESTS[id],rd=s==='ready'||(q.type==='fetch'&&P.qitems[q.item])||(q.type==='bring'&&P.items[q.item]>0);L.push((rd?'✓ ':'· ')+q.title)}}
   if(P.kidsQ===1)L.push('· 1-р анги: '+P.kids.filter(k=>k===2).length+'/6 хүүхэд');return L.slice(0,3)}
-function drawTasks(){if(chal||mini){const s='ХИЧЭЭЛ '+gradesDone()+'/10',w=Math.ceil(tw(s,2))+12;box(4,4,w,13,{band:C.purple,bandH:13});tx(s,10,4,2,'#ffffff');return}const x=4,y=4,w=128,n=SUBJ.length,ob=wrap(objective(),w-10,2),ql=questLines(),h=15+n*10+ob.length*9+6+(ql.length?ql.length*9+3:0);
+function drawTasks(){if(chal){const s='ХИЧЭЭЛ '+gradesDone()+'/10',w=Math.ceil(tw(s,2))+12;box(4,4,w,13,{band:C.purple,bandH:13});tx(s,10,4,2,'#ffffff');return}const x=4,y=4,w=128,n=SUBJ.length,ob=wrap(objective(),w-10,2),ql=questLines(),h=15+n*10+ob.length*9+6+(ql.length?ql.length*9+3:0);
   box(x,y,w,h,{band:C.purple,bandH:12});tx('ХИЧЭЭЛ '+gradesDone()+'/10',x+5,y,2,'#ffffff');tx(HS()?'АХЛАХ':'ДУНД',x+w-5,y,2,C.gold,'right');
   SUBJ.forEach((s,i)=>{const yy=y+15+i*10,g=P.grades[s.k],here=F&&s.fl===F.i,on=chal&&chal.k===s.k;
     pRect(g?C.green:on?C.red:here?C.gold:'#b8a9d6',x+5,yy+2,7,7);pRect(g?'#40c057':'#ffffff',x+6,yy+3,5,5);if(g){pRect('#ffffff',x+7,yy+6,1,1);pRect('#ffffff',x+8,yy+7,1,1);pRect('#ffffff',x+9,yy+4,1,3)}
@@ -1670,21 +1610,16 @@ function drawHotbar(){const {n,hw,hx,hy,bx}=hbGeom(),sw=HB.sw;
 function drawHUD(){
   drawTasks();drawMinimap();drawPauseBtn();drawBagBtn();drawHotbar();
   if(chal&&chal.phase!=='done')drawPrompt();
-  else if(mini)drawMiniPrompt();
   else{const s=FL(F.i)+'  ·  '+(curRoom&&curRoom.k!=='hall'?curRoom.name:'Коридор'),tw_=Math.ceil(tw(s,2))+12;R_('rgba(26,11,46,.75)',Math.round(W/2-tw_/2),4,tw_,12);tx(s,W/2,4,2,'#ffffff','center')}
   if(redFlash>0){const g=cx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H);g.addColorStop(0,'rgba(255,0,40,0)');g.addColorStop(1,'rgba(255,0,40,'+redFlash*1.6+')');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
   if(banner){cx.globalAlpha=Math.max(0,Math.min(1,banner.t));const bw=Math.max(240,Math.ceil(tw(banner.b,2))+30,Math.ceil(tw(banner.a,4))+24),bx=Math.round(W/2-bw/2),by=Math.round(H/2-50);box(bx,by,bw,44,{bg:'#ffffff',band:C.purple,bandH:22});tx(banner.a,W/2,by+2,4,C.gold,'center');tx(banner.b,W/2,by+27,2,C.ink,'center',false);cx.globalAlpha=1}
   if(toast){cx.globalAlpha=Math.min(1,toast.t*2);const tw_=Math.ceil(tw(toast.s,2))+20,tx0=Math.round(W/2-tw_/2);R_(C.ink,tx0-1,47,tw_+2,15);R_(C.gold,tx0,48,tw_,13);R_('#fff3bf',tx0,48,tw_,1);tx(toast.s,W/2,48.5,2,C.ink,'center',false);cx.globalAlpha=1}
-  if(hint>0&&!banner&&!chal&&!mini){cx.globalAlpha=Math.min(1,hint);const L=touchMode?['Зүүн эрхий хуруу: хөдлөх · ОНИЛ: ойрын дайсан','ЯРИХ: багш, дэлгүүр · ЦОХИХ: тамир зарцуулна']:['WASD хөдлөх · Хулгана онилж цохих · Q онилж түгжих','E ярих · Shift гүйх · I цүнх · Tab газрын зураг'];L.forEach((s,i)=>{const tw_=Math.ceil(tw(s,2))+12,y=H-76+i*12;R_('rgba(26,11,46,.85)',Math.round(W/2-tw_/2),y,tw_,12);tx(s,W/2,y,2,'#ffffff','center')});cx.globalAlpha=1}}
+  if(hint>0&&!banner&&!chal){cx.globalAlpha=Math.min(1,hint);const L=touchMode?['Зүүн эрхий хуруу: хөдлөх · ОНИЛ: ойрын дайсан','ЯРИХ: багш, дэлгүүр · ЦОХИХ: тамир зарцуулна']:['WASD хөдлөх · Хулгана онилж цохих · Q онилж түгжих','E ярих · Shift гүйх · I цүнх · Tab газрын зураг'];L.forEach((s,i)=>{const tw_=Math.ceil(tw(s,2))+12,y=H-76+i*12;R_('rgba(26,11,46,.85)',Math.round(W/2-tw_/2),y,tw_,12);tx(s,W/2,y,2,'#ffffff','center')});cx.globalAlpha=1}}
 function drawPrompt(){const c=chal,[a,b]=CH[c.k].prompt(c),w=Math.min(330,W-200),x=Math.round(W/2-w/2);box(x,4,w,34,{bg:'#ffffff',band:darker(SCOL[c.k],.6),bandH:13});
   tx(a,x+w/2,4,tw(a,3)<w-10?3:2,'#ffffff','center');tx(b,x+w/2,19,2,C.muted,'center',false);
   if(CH[c.k].timer){const t=clamp(CH[c.k].timer(c),0,1);R_(C.v200,x+4,32,w-8,3);R_(t<.3?C.red:C.purple,x+4,32,Math.round((w-8)*t),3)}
   R_(C.purple,x+w-30,38,30,11);tx(fmtTime(c.el),x+w-4,38,2,'#ffffff','right',false);
   if(c.phase==='count'){const n=c.t<.5?'3':c.t<1?'2':c.t<1.5?'1':'ЭХЭЛ!',k=(c.t%.5)/.5;cx.globalAlpha=1-k*.6;tx(n,W/2,H/2-30-k*6,8,C.gold,'center');cx.globalAlpha=1}}
-function drawMiniPrompt(){const m=mini,w=Math.min(300,W-200),x=Math.round(W/2-w/2);let a,b;
-  if(m.k==='duel'){a='ОНОО '+m.score+'  ·  ЭРХЭМ '+ERK_SCORE();b=m.t<0?'Бэлдээрэй...':'Хугацаа '+Math.max(0,Math.ceil(m.dur-m.t))+' с  ·  байг буудаарай, Q онилно'}
-  else{a=m.show?'САНААРАЙ...':'ДАВТ! '+m.i+'/'+m.seq.length;b='Зорилт: '+m.goal+' алхам  ·  дэвсгэр дээр гишгэ'}
-  box(x,4,w,30,{bg:'#ffffff',band:'#9c36b5',bandH:13});tx(a,x+w/2,4,2,'#ffffff','center');tx(b,x+w/2,18,2,C.muted,'center',false)}
 function portrait(por,px,py,ps){const im=PHP[por];if(im){cx.imageSmoothingEnabled=false;cx.drawImage(im,px,py,ps,ps)}else{R_(C.v100,px,py,ps,ps);cx.save();cx.beginPath();cx.rect(px,py,ps,ps);cx.clip();const k=PHFALL[por]||por;const kid=LOOK[k]&&LOOK[k].kid;drawSpr(k,px+ps/2,py+ps/2+(kid?8:14),0,1,false,kid?4:3);cx.restore()}}
 function drawTalk(){const L=talkQ[talkI];if(!L)return;const x=10,y=H-82,w=W-20,h=74,ps=60,px=x+6,py=y+8;box(x,y,w,h,{bg:'#ffffff'});
   R_(C.gold,px-2,py-2,ps+4,ps+4);R_(C.ink,px-1,py-1,ps+2,ps+2);portrait(L.por,px,py,ps);
@@ -1744,11 +1679,11 @@ function drawWork(){const u=ui,b=panel(u.name+' · дасгал',300,150,'#e8590
   if(u.flash)tx(u.flash.q===1?'ТӨГС!':u.flash.q?'САЙН':'АЛДЛАА',b.x+b.w/2,by-18,3,u.flash.q===1?C.green:u.flash.q?'#e67700':C.red,'center');
   if(u.phase==='go')tx(touchMode?'Ногоон хэсэгт товш!':'Ногоон хэсэгт E / Space / товш!',b.x+b.w/2,b.y+b.h-18,2,C.ink,'center',false);
   else tx(u.gain.length?'Чадвар өслөө: '+u.gain.join(', ')+' · тамир -'+u.cost:'Чадвар өссөнгүй (сайн цохилт хэрэгтэй) · тамир -'+u.cost,b.x+b.w/2,b.y+b.h-18,2,u.gain.length?C.green:C.red,'center',false)}
-function drawRps(){const u=ui,b=panel(u.who==='kid'?'1-р ангийн хүүхэдтэй тоглох':'Хайч-чулуу-даавуу',300,160,C.orange),need=u.who==='kid'?1:2;
+function drawRps(){const u=ui,b=panel('1-р ангийн хүүхэдтэй тоглох',300,160,C.orange),need=1;
   tx('ЧИ '+u.me+'  :  '+u.them+' ТЭР',b.x+b.w/2,b.y+26,3,C.ink,'center');tx(need+' ялалт хэрэгтэй',b.x+b.w/2,b.y+44,2,C.muted,'center',false);
   if(u.last)tx('Чи: '+RPS[u.last.i]+'  ·  Тэр: '+RPS[u.last.j]+'  →  '+(u.last.res>0?'ЯЛЛАА!':u.last.res<0?'ЯЛАГДЛАА':'ТЭНЦЭЭ'),b.x+b.w/2,b.y+62,2,u.last.res>0?C.green:u.last.res<0?C.red:C.purple,'center',false);
   if(!u.done)RPS.forEach((n,i)=>btn(b.x+18+i*92,b.y+90,82,26,(touchMode?'':(i+1)+'. ')+n,()=>rpsPick(i),i===0));
-  else{tx(u.me>=need?(u.who==='kid'?'Хүүхэд баярлалаа!':'Ялалт! +25₮'):'Дахин оролдоорой!',b.x+b.w/2,b.y+86,3,u.me>=need?C.green:C.red,'center');btn(b.x+b.w/2-50,b.y+118,100,22,'ХААХ',()=>{ui=null},1)}}
+  else{tx(u.me>=need?'Хүүхэд баярлалаа!':'Дахин оролдоорой!',b.x+b.w/2,b.y+86,3,u.me>=need?C.green:C.red,'center');btn(b.x+b.w/2-50,b.y+118,100,22,'ХААХ',()=>{ui=null},1)}}
 function drawUI(){if(!ui)return;if(ui.type==='ask'){drawAsk();return}R_('rgba(26,11,46,.55)',0,0,W,H);menuView(()=>{({shop:drawShop,locker:drawLocker,hanger:drawHanger,bag:drawBag,work:drawWork,rps:drawRps})[ui.type]()})}
 /* ---------- MENUS ---------- */
 let UIX=0,UIY=0;
@@ -1763,7 +1698,7 @@ function drawTitle(){
   tx('ТОМҮЖИН',W/2,14,9,'#ffffff','center');tx('АДАЛ ЯВДАЛ',W/2,58,5,C.gold,'center');
   cx.save();cx.translate(W/2+150,46);cx.rotate(-.32);const sc=1+Math.abs(Math.sin(clock*4))*.06;cx.scale(sc,sc);tx('Амьдралд бэлдэх!',0,-5,2,'#ffff55','center');cx.restore();
   tx('Томүжингийн нэг жил · 5 давхар · 10 хичээл · дүнгээрээ төгсөх',W/2,88,2,'#ffffff','center');
-  drawSpr('p1',52,176,Math.floor(clock*3)%2?1:2,1,false,4);drawSpr('erkhem',W-52,172+Math.round(Math.sin(clock*2)*1.5),0,-1,false,4);
+  drawSpr('p1',52,176,Math.floor(clock*3)%2?1:2,1,false,4);drawSpr('principal',W-52,172+Math.round(Math.sin(clock*2)*1.5),0,-1,false,4);
   if(canFS)miniBtn(W-104,6,98,isFS()?'ЖИЖИГ ДЭЛГЭЦ':'БҮТЭН ДЭЛГЭЦ',toggleFS);miniBtn(6,6,70,muted?'ДУУ: ҮГҮЙ':'ДУУ: ТИЙМ',toggleMute);
   btn(W/2-85,112,170,26,'ШИНЭ ТОГЛООМ',()=>openCreator('new'),1);
   if(hasSave)btn(W/2-85,146,170,22,'ҮРГЭЛЖЛҮҮЛЭХ',continueGame);
@@ -1840,7 +1775,7 @@ function toCanvas(e){const r=cv.getBoundingClientRect(),sc=Math.min(r.width/W,r.
 function clickUI(p){for(let i=uiBtns.length-1;i>=0;i--){const b=uiBtns[i];if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h){sfx('click');b.fn();return true}}return false}
 function togglePause(){if(state==='play')state='pause';else if(state==='pause')state='play'}
 function toggleMute(){muted=!muted}
-function openBag(){if(state==='play'&&!talking()&&!chal&&!mini){ui=ui&&ui.type==='bag'?null:{type:'bag'};sfx('click')}else if(state==='play'&&!talking()&&!ui){ui={type:'bag'};sfx('click')}}
+function openBag(){if(state==='play'&&!talking()&&!chal){ui=ui&&ui.type==='bag'?null:{type:'bag'};sfx('click')}else if(state==='play'&&!talking()&&!ui){ui={type:'bag'};sfx('click')}}
 function hudHit(p){const {n,hx,hy,bx}=hbGeom(),sw=HB.sw;if(p.y>=hy&&p.y<=hy+22){if(p.x>=hx&&p.x<=hx+n*sw){const i=Math.floor((p.x-hx-1)/sw);if(i>=0&&i<P.weapons.length)selectW(i);return true}
   if(p.x>=bx&&p.x<=bx+88){useItem(belt()[Math.floor((p.x-bx-1)/22)]);return true}}return false}
 function uiKey(k){const u=ui;
@@ -1920,7 +1855,7 @@ document.addEventListener('fullscreenchange',()=>{fitScreen();cv.focus({preventS
 let last=performance.now();
 function loop(t){const dt=Math.min(.033,Math.max(0,(t-last)/1000));last=t;try{update(dt);render()}catch(err){console.error(err)}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-window.__tq={get s(){return{state,F,P,chal,mini,ui,enemies,bullets,floors,talkQ,introDone,showMap,trans,cam,curRoom,creator,ending}},CH,QUESTS,startGame,startDemo,continueGame,openCreator,creatorDone,respawn,advTalk,interact,finishClass,setFloor,snapCam,startClass,pickAsk,startDuel,startSimon,openShop,openRps,rpsPick,workHit,startWorkout,finishGame,useItem,buy,toggleLock,
+window.__tq={get s(){return{state,F,P,chal,ui,enemies,bullets,floors,talkQ,introDone,showMap,trans,cam,curRoom,creator,ending}},CH,QUESTS,startGame,startDemo,continueGame,openCreator,creatorDone,respawn,advTalk,interact,finishClass,setFloor,snapCam,startClass,pickAsk,openShop,openRps,rpsPick,workHit,startWorkout,finishGame,useItem,buy,toggleLock,
   skipTalk:()=>{let n=0;while(talkQ.length&&n++<60){talkT=999;advTalk()}},tp:(x,y)=>{P.x=x;P.y=y},god:()=>{P.inv=9999},killAll:()=>{for(const e of enemies)if(!e.dead)killEnemy(e)},
   setGrade:(k,g)=>{P.grades[k]=g},overview:fi=>{const pc=cx,pw=W,ph=H,pf=F,ox=cam.x,oy=cam.y,sh=shake;const c=canv(MW*TS,MH*TS);cx=c.getContext('2d');cx.imageSmoothingEnabled=false;W=MW*TS;H=MH*TS;F=floors[fi];cam.x=0;cam.y=0;shake=0;try{drawWorld()}finally{cx=pc;W=pw;H=ph;F=pf;cam.x=ox;cam.y=oy;shake=sh}return c.toDataURL()},
   sheet:(keys,sc)=>{const c=canv(keys.length*16*sc,24*sc),g=c.getContext('2d');g.imageSmoothingEnabled=false;g.fillStyle='#e9e4f0';g.fillRect(0,0,c.width,c.height);keys.forEach((k,i)=>g.drawImage(spr(k,0,1,false),i*16*sc+sc,sc,14*sc,22*sc));return c.toDataURL()}};
