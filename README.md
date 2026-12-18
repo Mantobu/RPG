@@ -1,4 +1,4 @@
-# Томүжин Адал Явдал · Tomujin Adventure
+# Томүжингийн нэг өдөр · A Day at Tomujin
 
 A Minecraft-style pixel RPG set in the five floors of Tomujin Alternative School, Ulaanbaatar. It's an ICT Elective class project, and all in-game text is in Mongolian.
 
@@ -7,7 +7,7 @@ A Minecraft-style pixel RPG set in the five floors of Tomujin Alternative School
 ## About the game
 - Build your own character (boy or girl) and choose Middle or High school.
 - Take 10 graded classes: Z1–Z3 on 2F, Y1/Y3/Y6 on 3F, X1/X2/X4 on 4F and U1 in B1.
-- Help the security guards and the first graders.
+- Help the security guards (Суурь ах, Балсаа ах, Мөөгий ах) and the first graders.
 - Train in the fitness room: every machine is a different mini-game (mash to sprint, alternate dumbbells, hold-and-release pull-ups, bench timing, kettlebell arrows).
 - Buy snacks, school merch (armour) and weapons. Things kept in a locker are safe if you faint.
 - Careful: hit a student and every student in the school fights back. Fainting makes them forget. Knock everyone out and you're expelled.
